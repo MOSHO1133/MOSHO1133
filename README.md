@@ -8,6 +8,8 @@
 
 <img src="assets/stack.svg" width="100%" alt="Tech stack: Languages: Python, TypeScript, JavaScript, Dart, C++, HTML, CSS; AI and ML: PyTorch, Hugging Face, scikit-learn, pandas, NumPy, Jupyter; Backend: FastAPI, Flask, Node.js, Supabase, PostgreSQL, Firebase; Apps: React Native, Expo, Flutter; Hardware and tools: ESP32, Arduino, Git, Docker, Linux, Figma">
 
+<img src="assets/city.svg" width="100%" alt="My contribution year drawn as an isometric night city, one building per day">
+
 <img src="assets/pulse.svg" width="100%" alt="GitHub pulse: contribution calendar drawn as star tiles, weekly activity and languages by repo">
 
 <img src="assets/footer.svg" width="100%" alt="Shukriya. Thanks for visiting.">

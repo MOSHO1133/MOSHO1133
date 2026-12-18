@@ -560,6 +560,75 @@ def pulse(gh):
     return svg(W, H, f"{cal['total']} contributions in the last year; longest streak {streaks(days)} days.", body, style)
 
 
+
+# ================================================================ city
+
+def city(gh):
+    """The contribution year as an isometric night city: one building per day."""
+    W, H = 1000, 500
+    cal = gh["calendar"]
+    days = cal["days"]
+    lv = levels(days)
+    first = dt.date.fromisoformat(days[0]["date"])
+    offset = (first.weekday() + 1) % 7
+    cols = math.ceil((len(days) + offset) / 7)
+    V = (-10.5, 12.5)                          # one weekday towards the viewer
+    U = ((W - 110 + 7 * V[0]) / cols, -1.6)    # one week to the right, slightly uphill
+    ox, oy = 55 - 7 * V[0], 370
+    gap = .14
+    rng = random.Random(42)
+    top_count = max(d["count"] for d in days) or 1
+    palettes = {0: ("#26306A", "#182155", "#10173F"), 1: ("#3D5AC8", "#2C43A0", "#1D2E74"),
+                2: ("#5B83F2", "#3D60C9", "#2C479C"), 3: ("#62F0D8", "#33B9A6", "#22897C"),
+                4: ("#FFD982", "#E0A93E", "#B07C22")}
+
+    def P(c, r, h=0.0):
+        return (ox + c * U[0] + r * V[0], oy + c * U[1] + r * V[1] - h)
+
+    cells = []
+    for i, (d, level) in enumerate(zip(days, lv)):
+        c, r = divmod(i + offset, 7)
+        h = 8 + rng.uniform(0, 12) if not d["count"] else 26 + 150 * math.sqrt(d["count"] / top_count)
+        cells.append((c, r, h, level, d))
+    cells.sort(key=lambda t: (-t[0], t[1]))
+    out, win = [], []
+    for c, r, h, level, d in cells:
+        c0, c1, r0, r1 = c + gap, c + 1 - gap, r + gap, r + 1 - gap
+        topc, frontc, sidec = palettes[level]
+        top = [P(c0, r0, h), P(c1, r0, h), P(c1, r1, h), P(c0, r1, h)]
+        front = [P(c0, r1, h), P(c1, r1, h), P(c1, r1), P(c0, r1)]
+        side = [P(c1, r0, h), P(c1, r1, h), P(c1, r1), P(c1, r0)]
+        out.append(f'<g class="cw" style="animation-delay:{c * .025:.2f}s">'
+                   f'<path d="{path_d(front, nd=1)}" fill="{frontc}"/><path d="{path_d(side, nd=1)}" fill="{sidec}"/>'
+                   f'<path d="{path_d(top, nd=1)}" fill="{topc}"/></g>')
+        floors = int(h // 7)
+        for f in range(1, floors):
+            for face in ("front", "side"):
+                for k in (.3, .7):
+                    if rng.random() < (.18 if not d["count"] else .6):
+                        if face == "front":
+                            wx, wy = P(c0 + (c1 - c0) * k, r1, f * 7)
+                        else:
+                            wx, wy = P(c1, r0 + (r1 - r0) * k, f * 7)
+                        col = "#FFC56B" if rng.random() < .75 else "#9FEFFF"
+                        win.append(f'<rect class="tw t{rng.randrange(4)}" x="{wx - 1.1:.1f}" y="{wy - 1.4:.1f}" width="2.2" height="2.8" fill="{col}"/>')
+        if level == 4:
+            bx, by = P((c0 + c1) / 2, (r0 + r1) / 2, h)
+            win.append(f'<circle class="beacon" cx="{bx:.1f}" cy="{by - 3:.1f}" r="2.2" fill="#FF6B81"/>')
+    busiest = max(days, key=lambda d: d["count"])
+    bday = dt.date.fromisoformat(busiest["date"])
+    tallest = (text(READEX, f"Tallest tower: {bday.day} {bday:%b %Y}, {busiest['count']} contributions.", W - 46, 54, 15, C["soft"], anchor="end")
+               + text(READEX, f"{cal['total']} contributions across {sum(1 for d in days if d['count'])} active days.", W - 46, 78, 15, C["soft"], anchor="end"))
+    body = (panel(W, H, "My year as a city", "One building per day. The more I commit, the higher it grows.")
+            + f'<radialGradient id="cg" cx="{W / 2}" cy="{H}" r="560" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFB547" stop-opacity=".16"/>'
+              f'<stop offset="1" stop-color="#FFB547" stop-opacity="0"/></radialGradient><rect x="2" y="2" width="{W - 4}" height="{H - 4}" rx="20" fill="url(#cg)"/>'
+            + tallest + "".join(out) + "".join(win))
+    style = (".cw{animation:rise .7s ease-out backwards}@keyframes rise{from{opacity:0;transform:translateY(14px)}}"
+             ".tw{animation:tw 4s ease-in-out infinite}.t1{animation-duration:5.5s}.t2{animation-duration:3s;animation-delay:-1s}"
+             ".t3{animation-duration:7s;animation-delay:-3s}@keyframes tw{50%{opacity:.25}}"
+             ".beacon{animation:bk 1.6s steps(1) infinite}@keyframes bk{50%{opacity:.15}}")
+    return svg(W, H, f"My contribution year drawn as a night city: {cal['total']} contributions, one building per day.", body, style)
+
 # ================================================================ buttons and footer
 
 def button(link, pad):
@@ -643,7 +712,7 @@ def main():
     ASSETS.mkdir(exist_ok=True)
     for old in ASSETS.glob("*.svg"):
         old.unlink()
-    out = {"hero.svg": hero(p), "card.svg": dev_card(p, gh), "stack.svg": tech(p), "pulse.svg": pulse(gh), "footer.svg": footer()}
+    out = {"hero.svg": hero(p), "card.svg": dev_card(p, gh), "stack.svg": tech(p), "pulse.svg": pulse(gh), "city.svg": city(gh), "footer.svg": footer()}
     rows = max(len(card_lines(pr)) for pr in p["projects"])
     for i, pr in enumerate(p["projects"]):
         out[f"project-{pr['slug']}.svg"] = project(pr, rows, i * 1.7, (0, 10) if i % 2 == 0 else (10, 0))
