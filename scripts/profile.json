@@ -2,57 +2,69 @@
   "login": "MOSHO1133",
   "name": ["Muhammad", "Shees"],
   "name_urdu": "محمد شیث",
-  "role": "Full-stack developer building with AI.",
-  "focus": "RAG research tools, intrusion detection and mobile apps.",
-  "place": "Student at NUST, Pakistan",
+  "tagline": "Full-stack developer building with AI. Student at NUST, Pakistan.",
+  "roles": [
+    "Building RAG research assistants",
+    "Training PyTorch intrusion detectors",
+    "Shipping React Native apps",
+    "Wiring ESP32 hardware"
+  ],
+  "card": [
+    ["Based in", "Pakistan"],
+    ["Studying at", "NUST"],
+    ["Builds", "Full-stack apps with AI inside"],
+    ["Focus", "RAG, LLM agents, intrusion detection"],
+    ["Ships to", "Web, mobile and ESP32 boards"],
+    ["Debugger", "print(), and proud of it"]
+  ],
   "projects": [
     {
-      "slug": "echo",
-      "name": "Echo",
-      "repo": "Echo",
-      "tile": "decagon",
+      "slug": "echo", "name": "Echo", "repo": "Echo", "tile": "decagon", "accent": "#9D8CFF",
       "kind": "Web app",
-      "about": "A research assistant for arXiv papers. Pick up to five papers, then get summaries, chat scoped to those papers, side-by-side comparisons and a check of how your idea fits.",
-      "stack": ["FastAPI", "pgvector", "Groq", "Supabase"]
+      "about": "A research assistant for arXiv papers. Pick up to five papers, then get summaries, chat scoped to those papers, comparisons and a check of how your idea fits.",
+      "stack": [["FastAPI", "fastapi"], ["pgvector", "postgresql"], ["Groq", null], ["Supabase", "supabase"]]
     },
     {
-      "slug": "dos-sentinel",
-      "name": "DoS-Sentinel",
-      "repo": "DoS-Sentinel",
-      "tile": "hexagon",
+      "slug": "dos-sentinel", "name": "DoS-Sentinel", "repo": "DoS-Sentinel", "tile": "hexagon", "accent": "#FF6B81",
       "kind": "Security",
       "about": "Hybrid intrusion detection. A rule engine and a PyTorch network score every network flow, and a mobile dashboard shows the alerts in real time.",
-      "stack": ["PyTorch", "Flask", "Supabase Realtime", "React Native"]
+      "stack": [["PyTorch", "pytorch"], ["Flask", "flask"], ["Supabase", "supabase"], ["React Native", "react"]]
     },
     {
-      "slug": "booklens",
-      "name": "BookLens",
-      "repo": "BookLens",
-      "tile": "pentagon",
+      "slug": "booklens", "name": "BookLens", "repo": "BookLens", "tile": "pentagon", "accent": "#FFB547",
       "kind": "Mobile app",
       "about": "A reading companion that finds books through Open Library and uses Claude to write chapter summaries and analyse PDFs.",
-      "stack": ["Expo", "React Native", "Claude API", "Firebase"]
+      "stack": [["Expo", "expo"], ["React Native", "react"], ["Claude API", "anthropic"], ["Firebase", "firebase"]]
     },
     {
-      "slug": "tabs",
-      "name": "TABS",
-      "repo": "TABS--Harrasment-Band-",
-      "tile": "rhombus",
+      "slug": "tabs", "name": "TABS", "repo": "TABS--Harrasment-Band-", "tile": "rhombus", "accent": "#3DDC97",
       "kind": "Hardware",
       "about": "Tragedy Assistance Band System, a wearable emergency band. Text it from an authorised number and it replies with its live location on Google Maps.",
-      "stack": ["ESP32", "C++", "GPS", "GSM"]
+      "stack": [["ESP32", "espressif"], ["C++", "cplusplus"], ["Arduino", "arduino"], ["GPS + GSM", null]]
+    },
+    {
+      "slug": "negotiation", "name": "ReAct Negotiator", "repo": "react-negotiation-", "tile": "bowtie", "accent": "#5CE1FF",
+      "kind": "LLM agents",
+      "about": "A Qwen2.5 ReAct buyer haggles with a scripted seller across 20 cases. An LLM judge, checked against human labels, scores every deal.",
+      "stack": [["Qwen2.5", null], ["Hugging Face", "huggingface"], ["Jupyter", "jupyter"], ["LLM judge", null]]
+    },
+    {
+      "slug": "aiml", "name": "AI/ML internship", "repo": "developershub-aiml-phase2", "tile": "decagon", "accent": "#FF7AC6",
+      "kind": "DevelopersHub",
+      "about": "Fine-tuned BERT on AG News, built a churn pipeline tuned with GridSearchCV, and tagged support tickets zero-shot with BART.",
+      "stack": [["Transformers", "huggingface"], ["scikit-learn", "scikitlearn"], ["pandas", "pandas"], ["Gradio", null]]
     }
   ],
-  "languages": ["Python", "TypeScript", "JavaScript", "Dart", "C++"],
-  "toolkit": [
-    {"title": "AI and ML", "items": ["PyTorch", "Transformers", "scikit-learn", "pandas", "RAG with pgvector", "ReAct agents"]},
-    {"title": "Backend", "items": ["FastAPI", "Flask", "Node.js", "Supabase", "PostgreSQL", "Firebase"]},
-    {"title": "Apps", "items": ["React Native", "Expo", "Flutter", "React", "HTML and CSS"]},
-    {"title": "Hardware and tools", "items": ["ESP32", "Arduino", "Git", "Docker", "Linux", "Figma"]}
+  "stack": [
+    {"title": "Languages", "items": [["Python", "python"], ["TypeScript", "typescript"], ["JavaScript", "javascript"], ["Dart", "dart"], ["C++", "cplusplus"], ["HTML", "html5"], ["CSS", "css3"]]},
+    {"title": "AI and ML", "items": [["PyTorch", "pytorch"], ["Hugging Face", "huggingface"], ["scikit-learn", "scikitlearn"], ["pandas", "pandas"], ["NumPy", "numpy"], ["Jupyter", "jupyter"]]},
+    {"title": "Backend", "items": [["FastAPI", "fastapi"], ["Flask", "flask"], ["Node.js", "nodedotjs"], ["Supabase", "supabase"], ["PostgreSQL", "postgresql"], ["Firebase", "firebase"]]},
+    {"title": "Apps", "items": [["React Native", "react"], ["Expo", "expo"], ["Flutter", "flutter"]]},
+    {"title": "Hardware and tools", "items": [["ESP32", "espressif"], ["Arduino", "arduino"], ["Git", "git"], ["Docker", "docker"], ["Linux", "linux"], ["Figma", "figma"]]}
   ],
   "links": [
-    {"slug": "portfolio", "label": "Portfolio", "url": "https://shees-portfolio-z5nc.vercel.app/"},
-    {"slug": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/muhammad-shees17/"},
-    {"slug": "email", "label": "Email", "url": "mailto:mohammadshees2004@gmail.com"}
+    {"slug": "portfolio", "label": "Portfolio", "icon": "globe", "url": "https://shees-portfolio-z5nc.vercel.app/"},
+    {"slug": "linkedin", "label": "LinkedIn", "icon": "in", "url": "https://www.linkedin.com/in/muhammad-shees17/"},
+    {"slug": "email", "label": "Email", "icon": "mail", "url": "mailto:mohammadshees2004@gmail.com"}
   ]
 }

@@ -1,5 +1,7 @@
 {
 "source": "demo",
+"calendar": {
+"source": "demo",
 "total": 265,
 "days": [
 {
@@ -1457,6 +1459,79 @@
 {
 "date": "2026-12-12",
 "count": 2
+}
+]
+},
+"repos": [
+{
+"name": "Echo",
+"lang": "Python",
+"color": "#3572A5"
+},
+{
+"name": "MOSHO1133",
+"lang": null,
+"color": null
+},
+{
+"name": "developershub-aiml-phase2",
+"lang": "Jupyter Notebook",
+"color": "#DA5B0B"
+},
+{
+"name": "BookLens",
+"lang": "JavaScript",
+"color": "#f1e05a"
+},
+{
+"name": "developershub-aiml-internship-2026",
+"lang": "Jupyter Notebook",
+"color": "#DA5B0B"
+},
+{
+"name": "DoS-Sentinel",
+"lang": "TypeScript",
+"color": "#3178c6"
+},
+{
+"name": "TABS--Harrasment-Band-",
+"lang": "C++",
+"color": "#f34b7d"
+},
+{
+"name": "my-portfolio",
+"lang": "CSS",
+"color": "#663399"
+},
+{
+"name": "paas",
+"lang": "Python",
+"color": "#3572A5"
+},
+{
+"name": "weather-app-",
+"lang": "Makefile",
+"color": "#427819"
+},
+{
+"name": "mad_project",
+"lang": "Dart",
+"color": "#00B4AB"
+},
+{
+"name": "Mobile-Application",
+"lang": "C++",
+"color": "#f34b7d"
+},
+{
+"name": "moble-app",
+"lang": null,
+"color": null
+},
+{
+"name": "react-negotiation-",
+"lang": "Jupyter Notebook",
+"color": "#DA5B0B"
 }
 ]
 }

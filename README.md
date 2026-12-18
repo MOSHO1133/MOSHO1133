@@ -1,56 +1,15 @@
-<p><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-  <img alt="Muhammad Shees. Full-stack developer building with AI: RAG research tools, intrusion detection and mobile apps. Student at NUST, Pakistan." src="assets/hero-dark.svg" width="100%">
-</picture></p>
+<img src="assets/hero.svg" width="100%" alt="Muhammad Shees. Full-stack developer building with AI. Student at NUST, Pakistan.">
 
-I build software end to end: the model, the API behind it and the app people actually touch. Lately that means a retrieval-augmented research assistant, an intrusion detection system that pairs a rule engine with a PyTorch network, and React Native apps backed by Supabase and Firebase. In 2026 I joined the DevelopersHub AI/ML engineering internship, where I fine-tuned BERT and shipped classic ML pipelines.
+<p><a href="https://shees-portfolio-z5nc.vercel.app/"><img src="assets/btn-portfolio.svg" width="33.3%" alt="Portfolio"></a><a href="https://www.linkedin.com/in/muhammad-shees17/"><img src="assets/btn-linkedin.svg" width="33.3%" alt="LinkedIn"></a><a href="mailto:mohammadshees2004@gmail.com"><img src="assets/btn-email.svg" width="33.3%" alt="Email"></a></p>
 
-<a href="https://shees-portfolio-z5nc.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/btn-portfolio-light.svg"><img alt="Portfolio" src="assets/btn-portfolio-dark.svg" width="32%"></picture></a>
-<a href="https://www.linkedin.com/in/muhammad-shees17/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/btn-linkedin-light.svg"><img alt="LinkedIn" src="assets/btn-linkedin-dark.svg" width="32%"></picture></a>
-<a href="mailto:mohammadshees2004@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/btn-email-light.svg"><img alt="Email" src="assets/btn-email-dark.svg" width="32%"></picture></a>
+<img src="assets/card.svg" width="100%" alt="Developer card: Based in: Pakistan; Studying at: NUST; Builds: Full-stack apps with AI inside; Focus: RAG, LLM agents, intrusion detection; Ships to: Web, mobile and ESP32 boards; Debugger: print(), and proud of it">
 
-<br>
+<p><a href="https://github.com/MOSHO1133/Echo"><img src="assets/project-echo.svg" width="50%" alt="Echo: A research assistant for arXiv papers. Pick up to five papers, then get summaries, chat scoped to those papers, comparisons and a check of how your idea fits."></a><a href="https://github.com/MOSHO1133/DoS-Sentinel"><img src="assets/project-dos-sentinel.svg" width="50%" alt="DoS-Sentinel: Hybrid intrusion detection. A rule engine and a PyTorch network score every network flow, and a mobile dashboard shows the alerts in real time."></a><a href="https://github.com/MOSHO1133/BookLens"><img src="assets/project-booklens.svg" width="50%" alt="BookLens: A reading companion that finds books through Open Library and uses Claude to write chapter summaries and analyse PDFs."></a><a href="https://github.com/MOSHO1133/TABS--Harrasment-Band-"><img src="assets/project-tabs.svg" width="50%" alt="TABS: Tragedy Assistance Band System, a wearable emergency band. Text it from an authorised number and it replies with its live location on Google Maps."></a><a href="https://github.com/MOSHO1133/react-negotiation-"><img src="assets/project-negotiation.svg" width="50%" alt="ReAct Negotiator: A Qwen2.5 ReAct buyer haggles with a scripted seller across 20 cases. An LLM judge, checked against human labels, scores every deal."></a><a href="https://github.com/MOSHO1133/developershub-aiml-phase2"><img src="assets/project-aiml.svg" width="50%" alt="AI/ML internship: Fine-tuned BERT on AG News, built a churn pipeline tuned with GridSearchCV, and tagged support tickets zero-shot with BART."></a></p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/h-work-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/h-work-light.svg">
-  <img alt="Selected work" src="assets/h-work-dark.svg" width="100%">
-</picture>
+<img src="assets/stack.svg" width="100%" alt="Tech stack: Languages: Python, TypeScript, JavaScript, Dart, C++, HTML, CSS; AI and ML: PyTorch, Hugging Face, scikit-learn, pandas, NumPy, Jupyter; Backend: FastAPI, Flask, Node.js, Supabase, PostgreSQL, Firebase; Apps: React Native, Expo, Flutter; Hardware and tools: ESP32, Arduino, Git, Docker, Linux, Figma">
 
-<a href="https://github.com/MOSHO1133/Echo"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-echo-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-echo-light.svg"><img alt="Echo: a research assistant for arXiv papers, built with FastAPI, pgvector, Groq and Supabase" src="assets/card-echo-dark.svg" width="49%"></picture></a>
-<a href="https://github.com/MOSHO1133/DoS-Sentinel"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-dos-sentinel-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-dos-sentinel-light.svg"><img alt="DoS-Sentinel: hybrid intrusion detection with PyTorch, Flask, Supabase Realtime and React Native" src="assets/card-dos-sentinel-dark.svg" width="49%"></picture></a>
-<a href="https://github.com/MOSHO1133/BookLens"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-booklens-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-booklens-light.svg"><img alt="BookLens: a reading companion built with Expo, React Native, the Claude API and Firebase" src="assets/card-booklens-dark.svg" width="49%"></picture></a>
-<a href="https://github.com/MOSHO1133/TABS--Harrasment-Band-"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-tabs-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-tabs-light.svg"><img alt="TABS: a wearable emergency band built on an ESP32 with GPS and GSM" src="assets/card-tabs-dark.svg" width="49%"></picture></a>
+<img src="assets/pulse.svg" width="100%" alt="GitHub pulse: contribution calendar drawn as star tiles, weekly activity and languages by repo">
 
-**Also worth a look:** [react-negotiation](https://github.com/MOSHO1133/react-negotiation-), a ReAct buyer agent on Qwen2.5 that haggles with a scripted seller, scored by an LLM judge checked against human labels. [developershub-aiml-phase2](https://github.com/MOSHO1133/developershub-aiml-phase2), BERT fine-tuned on AG News, a churn pipeline and zero-shot ticket tagging.
+<img src="assets/footer.svg" width="100%" alt="Shukriya. Thanks for visiting.">
 
-<br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/h-toolkit-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/h-toolkit-light.svg">
-  <img alt="Toolkit" src="assets/h-toolkit-dark.svg" width="100%">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/toolkit-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/toolkit-light.svg">
-  <img alt="Languages: Python, TypeScript, JavaScript, Dart, C++. AI and ML: PyTorch, Transformers, scikit-learn, pandas, RAG with pgvector, ReAct agents. Backend: FastAPI, Flask, Node.js, Supabase, PostgreSQL, Firebase. Apps: React Native, Expo, Flutter, React, HTML and CSS. Hardware and tools: ESP32, Arduino, Git, Docker, Linux, Figma." src="assets/toolkit-dark.svg" width="100%">
-</picture>
-
-<br><br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/h-year-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/h-year-light.svg">
-  <img alt="The year in tiles" src="assets/h-year-dark.svg" width="100%">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/year-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/year-light.svg">
-  <img alt="My GitHub contributions over the last year, drawn as a wall of eight-pointed star tiles" src="assets/year-dark.svg" width="100%">
-</picture>
-
-<sub>Every pattern on this page is generated in Python from girih geometry, the tile system behind the star patterns of Lahore and Isfahan. The tile wall redraws itself each day from my GitHub activity. Source in <a href="scripts">scripts/</a>.</sub>
+<sub>Every image on this page is generated in Python from girih geometry, the tile system behind the star patterns of Lahore and Isfahan, under a sky borrowed from Van Gogh. A GitHub Action redraws the live parts every day. Source in <a href="scripts">scripts/</a>.</sub>

@@ -84,6 +84,8 @@ class Typeface:
 
     def measure(self, text, size, tracking=0):
         """Advance width in px. tracking is in thousandths of an em."""
+        if not text:
+            return 0.0
         infos, pos = self.shape(text)
         units = sum(p.x_advance for p in pos) + tracking * self.upem / 1000 * max(len(infos) - 1, 0)
         return units * size / self.upem
