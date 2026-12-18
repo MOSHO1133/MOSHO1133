@@ -704,6 +704,8 @@ def button(link, pad):
 
 
 def footer():
+    line = "Thanks for stopping by. Got an idea? Let's build it together."
+    pill = READEX.measure(line, 15.5) + 48
     W, H = 1000, 250
     rng = random.Random(9)
     near = [(9, .007, 1.3), (5, .019, .4), (2, .05, 2.2)]
@@ -720,8 +722,8 @@ def footer():
             f'<stop offset="1" stop-color="#1A2163"/></linearGradient><clipPath id="f"><rect width="{W}" height="{H}" rx="24"/></clipPath></defs>'
             f'<g clip-path="url(#f)"><rect width="{W}" height="{H}" fill="url(#sky)"/>{stars}'
             f'<path d="M-10 {H}{pts_f}L{W + 20} {H}Z" fill="#0E1440"/><path d="M-10 {H}{pts_n}L{W + 20} {H}Z" fill="#04071A"/>{lights}'
-            f'{thanks}' + f'<rect x="{W / 2 - 290}" y="146" width="580" height="34" rx="17" fill="#030716" fill-opacity=".7"/>'
-            + text(READEX, "Thanks for visiting. Every image here is drawn by code in this repo.", W / 2, 168, 15.5, C["text"], anchor="middle")
+            f'{thanks}' + f'<rect x="{W / 2 - pill / 2:.0f}" y="146" width="{pill:.0f}" height="34" rx="17" fill="#030716" fill-opacity=".7"/>'
+            + text(READEX, line, W / 2, 168, 15.5, C["text"], anchor="middle")
             + f'</g><rect x=".75" y=".75" width="{W - 1.5}" height="{H - 1.5}" rx="24" fill="none" stroke="{C["edge"]}" stroke-width="1.5"/>')
     style = ".tw{animation:tw 3.4s ease-in-out infinite}@keyframes tw{50%{opacity:.15}}"
     return svg(W, H, "Shukriya. Thanks for visiting.", body, style)
