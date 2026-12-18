@@ -563,73 +563,128 @@ def pulse(gh):
 
 # ================================================================ city
 
+def mix(c1, c2, t):
+    a, b = (tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)) for c in (c1, c2))
+    return "#" + "".join(f"{round(x + (y - x) * t):02X}" for x, y in zip(a, b))
+
+
+def shade(c, k):
+    return mix(c, "#000000", 1 - k) if k < 1 else mix(c, "#FFFFFF", k - 1)
+
+
 def city(gh):
-    """The contribution year as an isometric night city: one building per day."""
-    W, H = 1000, 500
-    cal = gh["calendar"]
-    days = cal["days"]
+    """The contribution year as an isometric skyline strip, with a radar of what kind of work it was."""
+    W, H = 1000, 640
+    cal, days = gh["calendar"], gh["calendar"]["days"]
     lv = levels(days)
     first = dt.date.fromisoformat(days[0]["date"])
     offset = (first.weekday() + 1) % 7
     cols = math.ceil((len(days) + offset) / 7)
-    V = (-10.5, 12.5)                          # one weekday towards the viewer
-    U = ((W - 110 + 7 * V[0]) / cols, -1.6)    # one week to the right, slightly uphill
-    ox, oy = 55 - 7 * V[0], 370
-    gap = .14
-    rng = random.Random(42)
+    s = 15.2
+    U, V = (s, s * .52), (s, -s * .52)              # a week down-right, a weekday up-right
+    ox, oy = 42, 214
     top_count = max(d["count"] for d in days) or 1
-    palettes = {0: ("#26306A", "#182155", "#10173F"), 1: ("#3D5AC8", "#2C43A0", "#1D2E74"),
-                2: ("#5B83F2", "#3D60C9", "#2C479C"), 3: ("#62F0D8", "#33B9A6", "#22897C"),
-                4: ("#FFD982", "#E0A93E", "#B07C22")}
+    hues = ["#3FD9C2", "#4C8CF0", "#7B6CF0", "#C46CE0", "#F28AA0", "#F4C664"]
+
+    def hue(c):
+        t = c / max(cols - 1, 1) * (len(hues) - 1)
+        i = min(int(t), len(hues) - 2)
+        return mix(hues[i], hues[i + 1], t - i)
 
     def P(c, r, h=0.0):
         return (ox + c * U[0] + r * V[0], oy + c * U[1] + r * V[1] - h)
 
+    def poly(pts, fill, extra=""):
+        return f'<path d="{path_d(pts, nd=1)}" fill="{fill}"{extra}/>'
+
     cells = []
     for i, (d, level) in enumerate(zip(days, lv)):
         c, r = divmod(i + offset, 7)
-        h = 8 + rng.uniform(0, 12) if not d["count"] else 26 + 150 * math.sqrt(d["count"] / top_count)
-        cells.append((c, r, h, level, d))
-    cells.sort(key=lambda t: (-t[0], t[1]))
-    out, win = [], []
-    for c, r, h, level, d in cells:
-        c0, c1, r0, r1 = c + gap, c + 1 - gap, r + gap, r + 1 - gap
-        topc, frontc, sidec = palettes[level]
+        cells.append((c, 6 - r, d["count"], level))
+    cells.sort(key=lambda t: (t[0], -t[1]))
+    g = .08
+    blocks = []
+    for c, r, n, level in cells:
+        base = hue(c)
+        h = 3 if not n else 10 + 92 * math.sqrt(n / top_count)
+        if not n:
+            col, k = mix(base, "#0A1330", .72), 1
+        else:
+            col, k = base, (.72, .86, 1.0, 1.12)[level - 1]
+        c0, c1, r0, r1 = c + g, c + 1 - g, r + g, r + 1 - g
         top = [P(c0, r0, h), P(c1, r0, h), P(c1, r1, h), P(c0, r1, h)]
-        front = [P(c0, r1, h), P(c1, r1, h), P(c1, r1), P(c0, r1)]
-        side = [P(c1, r0, h), P(c1, r1, h), P(c1, r1), P(c1, r0)]
-        out.append(f'<g class="cw" style="animation-delay:{c * .025:.2f}s">'
-                   f'<path d="{path_d(front, nd=1)}" fill="{frontc}"/><path d="{path_d(side, nd=1)}" fill="{sidec}"/>'
-                   f'<path d="{path_d(top, nd=1)}" fill="{topc}"/></g>')
-        floors = int(h // 7)
-        for f in range(1, floors):
-            for face in ("front", "side"):
-                for k in (.3, .7):
-                    if rng.random() < (.18 if not d["count"] else .6):
-                        if face == "front":
-                            wx, wy = P(c0 + (c1 - c0) * k, r1, f * 7)
-                        else:
-                            wx, wy = P(c1, r0 + (r1 - r0) * k, f * 7)
-                        col = "#FFC56B" if rng.random() < .75 else "#9FEFFF"
-                        win.append(f'<rect class="tw t{rng.randrange(4)}" x="{wx - 1.1:.1f}" y="{wy - 1.4:.1f}" width="2.2" height="2.8" fill="{col}"/>')
-        if level == 4:
-            bx, by = P((c0 + c1) / 2, (r0 + r1) / 2, h)
-            win.append(f'<circle class="beacon" cx="{bx:.1f}" cy="{by - 3:.1f}" r="2.2" fill="#FF6B81"/>')
-    busiest = max(days, key=lambda d: d["count"])
-    bday = dt.date.fromisoformat(busiest["date"])
-    tallest = (text(READEX, f"Tallest tower: {bday.day} {bday:%b %Y}, {busiest['count']} contributions.", W - 46, 54, 15, C["soft"], anchor="end")
-               + text(READEX, f"{cal['total']} contributions across {sum(1 for d in days if d['count'])} active days.", W - 46, 78, 15, C["soft"], anchor="end"))
-    body = (panel(W, H, "My year as a city", "One building per day. The more I commit, the higher it grows.")
-            + f'<radialGradient id="cg" cx="{W / 2}" cy="{H}" r="560" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFB547" stop-opacity=".16"/>'
-              f'<stop offset="1" stop-color="#FFB547" stop-opacity="0"/></radialGradient><rect x="2" y="2" width="{W - 4}" height="{H - 4}" rx="20" fill="url(#cg)"/>'
-            + tallest + "".join(out) + "".join(win))
-    style = (".cw{animation:rise .7s ease-out backwards}@keyframes rise{from{opacity:0;transform:translateY(14px)}}"
-             ".tw{animation:tw 4s ease-in-out infinite}.t1{animation-duration:5.5s}.t2{animation-duration:3s;animation-delay:-1s}"
-             ".t3{animation-duration:7s;animation-delay:-3s}@keyframes tw{50%{opacity:.25}}"
-             ".beacon{animation:bk 1.6s steps(1) infinite}@keyframes bk{50%{opacity:.15}}")
-    return svg(W, H, f"My contribution year drawn as a night city: {cal['total']} contributions, one building per day.", body, style)
+        left = [P(c0, r0, h), P(c1, r0, h), P(c1, r0), P(c0, r0)]
+        right = [P(c1, r0, h), P(c1, r1, h), P(c1, r1), P(c1, r0)]
+        part = (poly(left, shade(col, k * .62)) + poly(right, shade(col, k * .42))
+                + poly(top, shade(col, k), f' stroke="{shade(col, 1.35 if n else 1.15)}" stroke-width=".7" stroke-opacity="{.8 if n else .35}"'))
+        if n and level >= 3:
+            x0, y0 = P(c0 + .5 - g, r0, h * .5)
+            part += f'<path d="M{x0 - 3:.1f} {y0 - 1.5:.1f}l6 3" stroke="#FFF6DA" stroke-opacity=".5" stroke-width="1.2"/>'
+        if n:
+            part = f'<g class="up" style="animation-delay:{.3 + c * .025:.2f}s">{part}</g>'
+        blocks.append(part)
 
-# ================================================================ buttons and footer
+    # month names along the near edge
+    months, seen = [], set()
+    for i, d in enumerate(days):
+        day = dt.date.fromisoformat(d["date"])
+        c = (i + offset) // 7
+        if day.day <= 7 and (day.year, day.month) not in seen and c < cols - 2:
+            seen.add((day.year, day.month))
+            x, y = P(c + .5, -.45)
+            months.append(text(READEX, day.strftime("%b"), x - 4, y + 12, 12.5, C["muted"], anchor="end"))
+
+    # radar: what the year was made of
+    t = gh.get("totals") or {}
+    axes = [("Commits", t.get("commits", 0)), ("Issues", t.get("issues", 0)), ("Pull requests", t.get("prs", 0)),
+            ("Reviews", t.get("reviews", 0)), ("Repos", t.get("repos", len(gh["repos"])))]
+    cx, cy, R = 800, 200, 96
+
+    def ang(k):
+        return -math.pi / 2 + k * 2 * math.pi / 5
+
+    def at(k, rad):
+        return (cx + rad * math.cos(ang(k)), cy + rad * math.sin(ang(k)))
+
+    rings = "".join(f'<path d="{path_d([at(k, R * j / 4) for k in range(5)])}" fill="none" stroke="{C["line"]}" '
+                    f'stroke-opacity="{.25 + .1 * j}" stroke-width="1"/>' for j in range(1, 5))
+    spokes = "".join(f'<path d="M{cx} {cy}L{at(k, R)[0]:.1f} {at(k, R)[1]:.1f}" stroke="{C["line"]}" stroke-opacity=".45"/>' for k in range(5))
+    scale = "".join(text(READEX, lab, cx + 5, cy - R * j / 4 + 4, 10.5, C["muted"]) for j, lab in ((1, "10"), (2, "100"), (3, "1K"), (4, "10K")))
+    vals = [at(k, R * min(math.log10(v + 1), 4) / 4) for k, (_, v) in enumerate(axes)]
+    shape = (f'<g class="radar"><path d="{path_d(vals)}" fill="{C["gold"]}" fill-opacity=".22" stroke="{C["gold"]}" stroke-width="2.4" stroke-linejoin="round" filter="url(#rg)"/>'
+             + "".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.6" fill="{C["gold2"]}"/>' for x, y in vals) + "</g>")
+    labels = ""
+    for k, (name, v) in enumerate(axes):
+        x, y = at(k, R + 26)
+        anchor = "middle" if abs(x - cx) < 20 else ("start" if x > cx else "end")
+        dy = -14 if k == 0 else (6 if k in (1, 4) else 16)
+        labels += text(READEX_MED, name, x, y + dy, 15, C["text"], anchor=anchor)
+        labels += text(KUFI_MED, f"{v:,}", x, y + dy + 20, 16, C["gold"], anchor=anchor)
+
+    # the year in numbers, under the strip
+    best = max(days, key=lambda d: d["count"])
+    bday = dt.date.fromisoformat(best["date"])
+    active = sum(1 for d in days if d["count"])
+    stats = (text(KUFI, f"{cal['total']:,}", 50, 548, 52, C["gold"])
+             + text(READEX, "contributions this year", 50, 578, 16, C["soft"])
+             + text(KUFI_MED, f"{active}", 250, 548, 30, C["text"]) + text(READEX, "active days", 250, 572, 14, C["muted"])
+             + text(KUFI_MED, f"{streaks(days)}", 350, 548, 30, C["text"]) + text(READEX, "day streak", 350, 572, 14, C["muted"])
+             + text(KUFI_MED, f"{best['count']}", 450, 548, 30, C["text"]) + text(READEX, f"on {bday.day} {bday:%b}", 450, 572, 14, C["muted"]))
+    legend = "".join(f'<rect x="{50 + i * 22}" y="600" width="16" height="10" rx="2" fill="{hues[i]}"/>' for i in range(len(hues)))
+    legend += text(READEX, "colour moves with the seasons, height with the work", 50 + len(hues) * 22 + 8, 610, 12.5, C["muted"])
+
+    rng = random.Random(7)
+    stars = "".join(f'<circle class="tw" cx="{rng.uniform(20, W - 20):.0f}" cy="{rng.uniform(20, H - 20):.0f}" r="{rng.uniform(.5, 1.3):.1f}" '
+                    f'fill="#FFF6DA" style="animation-delay:-{rng.uniform(0, 4):.1f}s"/>' for _ in range(60))
+    body = (panel(W, H, "My year in blocks", "One block per day. The busier the day, the taller it stands.")
+            + f'<defs><filter id="rg" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"/>'
+              f'<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
+            + stars + "".join(blocks) + "".join(months) + rings + spokes + scale + shape + labels + stats + legend)
+    style = (".up{animation:up .7s cubic-bezier(.2,.7,.2,1) backwards}@keyframes up{from{opacity:0;transform:translateY(14px)}}"
+             ".radar{transform-origin:800px 200px;animation:rad 1.4s .4s cubic-bezier(.2,.7,.2,1) backwards}@keyframes rad{from{opacity:0;transform:scale(.2)}}"
+             ".tw{animation:tw 4s ease-in-out infinite}@keyframes tw{50%{opacity:.15}}")
+    return svg(W, H, f"My contribution year as isometric blocks: {cal['total']} contributions, with a radar of commits, issues, pull requests, reviews and repos.", body, style)
+
 
 def button(link, pad):
     W, H = 320, 64
@@ -676,7 +731,7 @@ def footer():
 
 QUERY = """query($login:String!){user(login:$login){
 repositories(ownerAffiliations:OWNER,privacy:PUBLIC,isFork:false,first:100){nodes{name primaryLanguage{name color}}}
-contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount contributionLevel}}}}}}"""
+contributionsCollection{totalCommitContributions totalIssueContributions totalPullRequestContributions totalPullRequestReviewContributions totalRepositoryContributions contributionCalendar{totalContributions weeks{contributionDays{date contributionCount contributionLevel}}}}}}"""
 LEVELS = {"NONE": 0, "FIRST_QUARTILE": 1, "SECOND_QUARTILE": 2, "THIRD_QUARTILE": 3, "FOURTH_QUARTILE": 4}
 
 
@@ -693,7 +748,8 @@ def fetch(login):
     except Exception as err:  # keep the last good data rather than fail the build
         print(f"GitHub fetch failed ({err}); using {CACHE.name}")
         return json.loads(CACHE.read_text())
-    cal = user["contributionsCollection"]["contributionCalendar"]
+    cc = user["contributionsCollection"]
+    cal = cc["contributionCalendar"]
     data = {
         "source": "github",
         "calendar": {"total": cal["totalContributions"],
@@ -701,6 +757,9 @@ def fetch(login):
                               for w in cal["weeks"] for d in w["contributionDays"]]},
         "repos": [{"name": r["name"], "lang": (r["primaryLanguage"] or {}).get("name"),
                    "color": (r["primaryLanguage"] or {}).get("color")} for r in user["repositories"]["nodes"]],
+        "totals": {"commits": cc["totalCommitContributions"], "issues": cc["totalIssueContributions"],
+                   "prs": cc["totalPullRequestContributions"], "reviews": cc["totalPullRequestReviewContributions"],
+                   "repos": cc["totalRepositoryContributions"]},
     }
     CACHE.write_text(json.dumps(data, indent=0))
     return data

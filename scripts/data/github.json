@@ -1533,5 +1533,12 @@
 "lang": "Jupyter Notebook",
 "color": "#DA5B0B"
 }
-]
+],
+"totals": {
+"commits": 228,
+"issues": 1,
+"prs": 4,
+"reviews": 0,
+"repos": 14
+}
 }
