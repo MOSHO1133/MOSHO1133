@@ -1,0 +1,58 @@
+{
+  "login": "MOSHO1133",
+  "name": ["Muhammad", "Shees"],
+  "name_urdu": "محمد شیث",
+  "role": "Full-stack developer building with AI.",
+  "focus": "RAG research tools, intrusion detection and mobile apps.",
+  "place": "Student at NUST, Pakistan",
+  "projects": [
+    {
+      "slug": "echo",
+      "name": "Echo",
+      "repo": "Echo",
+      "tile": "decagon",
+      "kind": "Web app",
+      "about": "A research assistant for arXiv papers. Pick up to five papers, then get summaries, chat scoped to those papers, side-by-side comparisons and a check of how your idea fits.",
+      "stack": ["FastAPI", "pgvector", "Groq", "Supabase"]
+    },
+    {
+      "slug": "dos-sentinel",
+      "name": "DoS-Sentinel",
+      "repo": "DoS-Sentinel",
+      "tile": "hexagon",
+      "kind": "Security",
+      "about": "Hybrid intrusion detection. A rule engine and a PyTorch network score every network flow, and a mobile dashboard shows the alerts in real time.",
+      "stack": ["PyTorch", "Flask", "Supabase Realtime", "React Native"]
+    },
+    {
+      "slug": "booklens",
+      "name": "BookLens",
+      "repo": "BookLens",
+      "tile": "pentagon",
+      "kind": "Mobile app",
+      "about": "A reading companion that finds books through Open Library and uses Claude to write chapter summaries and analyse PDFs.",
+      "stack": ["Expo", "React Native", "Claude API", "Firebase"]
+    },
+    {
+      "slug": "tabs",
+      "name": "TABS",
+      "repo": "TABS--Harrasment-Band-",
+      "tile": "rhombus",
+      "kind": "Hardware",
+      "about": "Tragedy Assistance Band System, a wearable emergency band. Text it from an authorised number and it replies with its live location on Google Maps.",
+      "stack": ["ESP32", "C++", "GPS", "GSM"]
+    }
+  ],
+  "languages": ["Python", "TypeScript", "JavaScript", "Dart", "C++"],
+  "toolkit": [
+    {"title": "AI and ML", "items": ["PyTorch", "Transformers", "scikit-learn", "pandas", "RAG with pgvector", "ReAct agents"]},
+    {"title": "Backend", "items": ["FastAPI", "Flask", "Node.js", "Supabase", "PostgreSQL", "Firebase"]},
+    {"title": "Apps", "items": ["React Native", "Expo", "Flutter", "React", "HTML and CSS"]},
+    {"title": "Hardware and tools", "items": ["ESP32", "Arduino", "Git", "Docker", "Linux", "Figma"]}
+  ],
+  "links": [
+    {"slug": "portfolio", "label": "Portfolio", "url": "https://shees-portfolio-z5nc.vercel.app/"},
+    {"slug": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/muhammad-shees17/"},
+    {"slug": "email", "label": "Email", "url": "mailto:mohammadshees2004@gmail.com"}
+  ]
+}
