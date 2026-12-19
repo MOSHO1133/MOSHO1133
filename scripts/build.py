@@ -732,6 +732,7 @@ def footer():
 # ================================================================ data
 
 QUERY = """query($login:String!){user(login:$login){
+owned:repositories(ownerAffiliations:OWNER){totalCount}
 repositories(ownerAffiliations:OWNER,privacy:PUBLIC,isFork:false,first:100){nodes{name primaryLanguage{name color}}}
 contributionsCollection{totalCommitContributions totalIssueContributions totalPullRequestContributions totalPullRequestReviewContributions totalRepositoryContributions contributionCalendar{totalContributions weeks{contributionDays{date contributionCount contributionLevel}}}}}}"""
 LEVELS = {"NONE": 0, "FIRST_QUARTILE": 1, "SECOND_QUARTILE": 2, "THIRD_QUARTILE": 3, "FOURTH_QUARTILE": 4}
@@ -761,7 +762,7 @@ def fetch(login):
                    "color": (r["primaryLanguage"] or {}).get("color")} for r in user["repositories"]["nodes"]],
         "totals": {"commits": cc["totalCommitContributions"], "issues": cc["totalIssueContributions"],
                    "prs": cc["totalPullRequestContributions"], "reviews": cc["totalPullRequestReviewContributions"],
-                   "repos": cc["totalRepositoryContributions"]},
+                   "repos": user["owned"]["totalCount"]},
     }
     CACHE.write_text(json.dumps(data, indent=0))
     return data

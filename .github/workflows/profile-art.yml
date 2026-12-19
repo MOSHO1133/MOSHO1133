@@ -31,7 +31,9 @@ jobs:
       - name: Draw the images
         run: python scripts/build.py
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Optional PROFILE_TOKEN secret (a read-only personal token) lets the
+          # stats include private repos; without it only public ones are counted.
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
       - name: Replace the output branch with the new images
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
