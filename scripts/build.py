@@ -551,7 +551,7 @@ def pulse(gh):
     body = (f'<defs><path id="s" d="{path_d(star8(0, 0, r), nd=2)}" stroke-linejoin="round"/>'
             f'<linearGradient id="af" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{C["cyan"]}" stop-opacity=".5"/>'
             f'<stop offset="1" stop-color="{C["cyan"]}" stop-opacity="0"/></linearGradient></defs>'
-            + panel(W, H, "GitHub pulse", f"Redrawn daily. Updated {last.day} {last:%b %Y}.")
+            + panel(W, H, "GitHub pulse", f"Checked every hour. Updated {last.day} {last:%b %Y}.")
             + head + "".join(months) + "".join(cells) + chart + rosette)
     style = (f".hot{{animation:hot 3s ease-in-out infinite}}@keyframes hot{{50%{{opacity:.55}}}}"
              f".draw{{stroke-dasharray:1;animation:draw 2.4s ease-out backwards}}@keyframes draw{{from{{stroke-dashoffset:1}}}}"

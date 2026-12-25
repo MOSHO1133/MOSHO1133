@@ -8,10 +8,10 @@
 
 <img src="https://raw.githubusercontent.com/MOSHO1133/MOSHO1133/output/stack.svg" width="100%" alt="Tech stack: Languages: Python, TypeScript, JavaScript, Dart, C++, HTML, CSS; AI and ML: PyTorch, Hugging Face, scikit-learn, pandas, NumPy, Jupyter; Backend: FastAPI, Flask, Node.js, Supabase, PostgreSQL, Firebase; Apps: React Native, Expo, Flutter; Hardware and tools: ESP32, Arduino, Git, Docker, Linux, Figma">
 
-<img src="https://raw.githubusercontent.com/MOSHO1133/MOSHO1133/output/city.svg" width="100%" alt="My contribution year drawn as an isometric night city, one building per day">
+<img src="https://raw.githubusercontent.com/MOSHO1133/MOSHO1133/output/city.svg" width="100%" alt="My contribution year as isometric blocks, one per day, with a radar of commits, issues, pull requests, reviews and repos">
 
 <img src="https://raw.githubusercontent.com/MOSHO1133/MOSHO1133/output/pulse.svg" width="100%" alt="GitHub pulse: contribution calendar drawn as star tiles, weekly activity and languages by repo">
 
 <img src="https://raw.githubusercontent.com/MOSHO1133/MOSHO1133/output/footer.svg" width="100%" alt="Shukriya. Thanks for visiting.">
 
-<sub>Every image on this page is generated in Python from girih geometry, the tile system behind the star patterns of Lahore and Isfahan, under a sky borrowed from Van Gogh. A GitHub Action redraws the live parts every day. Source in <a href="scripts">scripts/</a>.</sub>
+<sub>Every image on this page is generated in Python from girih geometry, the tile system behind the star patterns of Lahore and Isfahan, under a sky borrowed from Van Gogh. A GitHub Action checks for new activity every hour and redraws the live parts. Source in <a href="scripts">scripts/</a>.</sub>

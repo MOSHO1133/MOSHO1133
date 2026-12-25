@@ -6,7 +6,7 @@ name: Refresh profile art
 
 on:
   schedule:
-    - cron: "23 2 * * *"
+    - cron: "17 * * * *"   # every hour; images are only pushed when they change
   workflow_dispatch:
   push:
     branches: [main]
@@ -44,4 +44,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .
           git commit -q -m "Profile art"
-          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
+          url="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch -q --depth=1 "$url" output 2>/dev/null && git diff --quiet FETCH_HEAD HEAD; then
+            echo "No changes since the last run; leaving the output branch as it is."
+            exit 0
+          fi
+          git push -q -f "$url" output
